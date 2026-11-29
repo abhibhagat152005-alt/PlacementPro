@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | PlacementPro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .profile-layout {
+            display: flex;
+            min-height: 100vh;
+            background: #f1f5f9;
+        }
+
+        .profile-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #0f172a;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .profile-brand {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .profile-nav a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .profile-nav a:hover,
+        .profile-nav a.active {
+            background: #1e293b;
+            color: white;
+        }
+
+        .profile-main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .profile-card {
+            max-width: 700px;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .profile-avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .profile-info {
+            padding: 18px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .profile-info span {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .profile-info strong {
+            color: #0f172a;
+            font-size: 16px;
+        }
+
+        .logout-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #dc2626;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .logout-button:hover {
+            background: #b91c1c;
+        }
+
+        @media (max-width: 700px) {
+            .profile-layout {
+                flex-direction: column;
+            }
+
+            .profile-sidebar {
+                width: auto;
+                min-width: 0;
+            }
+
+            .profile-main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-layout">
+
+    <aside class="profile-sidebar">
+        <div class="profile-brand">PlacementPro</div>
+
+        <nav class="profile-nav">
+            <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+            <a href="{{ url_for('academic_details') }}">📚 Academic Details</a>
+            <a href="{{ url_for('profile') }}" class="active">👤 My Profile</a>
+            <a href="{{ url_for('home') }}">🌐 Home</a>
+        </nav>
+    </aside>
+
+    <main class="profile-main">
+
+        <h1>My Profile</h1>
+        <p style="color:#64748b; margin-bottom:25px;">
+            View your PlacementPro account information.
+        </p>
+
+        <section class="profile-card">
+
+            <div class="profile-avatar">
+                {{ name[0] | upper }}
+            </div>
+
+            <h2>{{ name }}</h2>
+            <p style="color:#64748b;">Student Account</p>
+
+            <div class="profile-info">
+                <span>Full Name</span>
+                <strong>{{ name }}</strong>
+            </div>
+
+            <div class="profile-info">
+                <span>Email Address</span>
+                <strong>{{ email }}</strong>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout-button">
+                Logout →
+            </a>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

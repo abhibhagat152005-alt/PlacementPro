@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, session
+from werkzeug.security import generate_password_hash, check_password_hash
 import mysql.connector
 import joblib
 import pandas as pd
@@ -27,6 +28,8 @@ db = mysql.connector.connect(
 @app.route("/")
 def home():
     return render_template("index.html")
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
@@ -36,16 +39,44 @@ def login():
         cursor = db.cursor()
 
         query = """
-        SELECT id, name, email, role
+        SELECT id, name, email, role, password
         FROM users
-        WHERE email=%s AND password=%s
+        WHERE email=%s
         """
 
-        cursor.execute(query, (email, password))
+        cursor.execute(query, (email,))
         user = cursor.fetchone()
-        cursor.close()
+
+        password_is_valid = False
 
         if user:
+            stored_password = user[4]
+
+            # Verify a hashed password
+            try:
+                password_is_valid = check_password_hash(
+                    stored_password, password
+                )
+            except (ValueError, TypeError):
+                password_is_valid = False
+
+            # Support existing accounts with old plain-text passwords
+            if not password_is_valid and stored_password == password:
+
+                hashed_password = generate_password_hash(password)
+
+                cursor.execute("""
+                    UPDATE users
+                    SET password=%s
+                    WHERE id=%s
+                """, (hashed_password, user[0]))
+
+                db.commit()
+                password_is_valid = True
+
+        cursor.close()
+
+        if user and password_is_valid:
             session["user_id"] = user[0]
             session["name"] = user[1]
             session["email"] = user[2]
@@ -56,8 +87,6 @@ def login():
             return "Invalid email or password!"
 
     return render_template("login.html")
-
-
 
 # Dashboard Page
 @app.route("/dashboard")
@@ -310,8 +339,6 @@ def academic_details():
     return render_template("academic_details.html", student=student)
 
 
-
-
 # Register Page
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -327,6 +354,9 @@ def register():
         if password != confirm_password:
             return "Passwords do not match!"
 
+        # Generate secure password hash
+        hashed_password = generate_password_hash(password)
+
         # Insert user into database
         cursor = db.cursor()
 
@@ -335,7 +365,7 @@ def register():
         VALUES (%s, %s, %s)
         """
 
-        cursor.execute(query, (name, email, password))
+        cursor.execute(query, (name, email, hashed_password))
         db.commit()
 
         cursor.close()
@@ -345,9 +375,7 @@ def register():
     return render_template("register.html")
 
 
-
-
-    # Logout
+ # Logout
 @app.route("/logout")
 def logout():
 

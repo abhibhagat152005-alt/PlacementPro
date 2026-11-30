@@ -244,6 +244,43 @@ def academic_details():
         ml_knowledge = request.form["ml_knowledge"]
         system_design = request.form["system_design"]
 
+        # Validate and convert input values
+        try:
+            cgpa = float(cgpa)
+            internship = int(internship)
+            projects = int(projects)
+            backlogs = int(backlogs)
+
+            coding_skills = float(coding_skills)
+            dsa_score = float(dsa_score)
+            aptitude_score = float(aptitude_score)
+            communication_skills = float(communication_skills)
+            ml_knowledge = float(ml_knowledge)
+            system_design = float(system_design)
+
+        except (ValueError, TypeError):
+            return "Please enter valid numeric values!", 400
+
+        # Validate CGPA
+        if not 0 <= cgpa <= 10:
+            return "CGPA must be between 0 and 10!", 400
+
+        # Validate internships, projects and backlogs
+        if internship < 0 or projects < 0 or backlogs < 0:
+            return "Internships, projects and backlogs cannot be negative!", 400
+
+        # Validate skill scores
+        if not (
+            0 <= coding_skills <= 10
+            and 0 <= dsa_score <= 10
+            and 0 <= aptitude_score <= 100
+            and 0 <= communication_skills <= 10
+            and 0 <= ml_knowledge <= 10
+            and 0 <= system_design <= 10
+        ):
+            return "Please enter valid skill scores!", 400
+
+
         cursor = db.cursor()
 
         query = """

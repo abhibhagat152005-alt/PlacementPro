@@ -192,76 +192,81 @@
             <p class="academic-description">
                 Provide accurate information to generate your placement prediction.
             </p>
+            {% if error %}
+        <div class="error-message">
+        {{ error }}
+        </div>
+        {% endif %}
 
             <form method="POST" class="academic-form">
 
                 <div class="form-group">
                     <label>CGPA (0-10)</label>
                     <input type="number" name="cgpa"
-                     value="{{ student.cgpa if student else '' }}"
+                     value="{{ request.form.get('cgpa', student.cgpa if student else '') }}"
                      step="0.01" min="0" max="10" required>
                 </div>
 
                 <div class="form-group">
                     <label>Number of Internships</label>
                     <input type="number" name="internship"
-                     value="{{ student.internship if student else '' }}"
+                     value="{{ request.form.get('internship', student.internship if student else '') }}"
                      min="0" required>
                 </div>
 
                 <div class="form-group">
                     <label>Number of Projects</label>
                     <input type="number" name="projects"
-                       value="{{ student.projects if student else '' }}"
+                       value="{{ request.form.get('projects', student.projects if student else '') }}"
                         min="0" required>
                 </div>
 
                 <div class="form-group">
                     <label>Number of Backlogs</label>
                     <input type="number" name="backlogs"
-       value="{{ student.backlogs if student else '' }}"
+       value="{{ request.form.get('backlogs', student.backlogs if student else '') }}"
        min="0" required>
                 </div>
 
                 <div class="form-group">
                     <label>Coding Skills (1-10)</label>
                     <input type="number" name="coding_skills"
-       value="{{ student.coding_skills if student else '' }}"
+       value="{{ request.form.get('coding_skills', student.coding_skills if student else '') }}"
        min="1" max="10" required>
                 </div>
 
                 <div class="form-group">
                     <label>DSA Score (1-10)</label>
                     <input type="number" name="dsa_score"
-       value="{{ student.dsa_score if student else '' }}"
+       value="{{ request.form.get('dsa_score', student.dsa_score if student else '') }}"
        min="1" max="10" step="0.1" required>
                 </div>
 
                 <div class="form-group">
                     <label>Aptitude Score (20-100)</label>
                     <input type="number" name="aptitude_score"
-       value="{{ student.aptitude_score if student else '' }}"
+       value="{{ request.form.get('aptitude_score', student.aptitude_score if student else '') }}"
        min="20" max="100" required>
                 </div>
 
                 <div class="form-group">
                     <label>Communication Skills (1-10)</label>
                     <input type="number" name="communication_skills"
-       value="{{ student.communication_skills if student else '' }}"
+      value="{{ request.form.get('communication_skills', student.communication_skills if student else '') }}"
        min="1" max="10" required>
                 </div>
 
                 <div class="form-group">
                     <label>ML Knowledge (0-10)</label>
                     <input type="number" name="ml_knowledge"
-       value="{{ student.ml_knowledge if student else '' }}"
+       value="{{ request.form.get('ml_knowledge', student.ml_knowledge if student else '') }}"
        min="0" max="10" step="0.1" required>
                 </div>
 
                 <div class="form-group">
                     <label>System Design (0-10)</label>
                     <input type="number" name="system_design"
-       value="{{ student.system_design if student else '' }}"
+       value="{{ request.form.get('system_design', student.system_design if student else '') }}"
        min="0" max="10" step="0.1" required>
                 </div>
 

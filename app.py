@@ -223,28 +223,43 @@ def dashboard():
     )
 
 
-# Academic Details Page
+# academic_details()
+
 @app.route("/academic-details", methods=["GET", "POST"])
 def academic_details():
 
+    # Check whether the user is logged in
     if "user_id" not in session:
         return redirect(url_for("login"))
 
+    # Fetch existing student details
+    student_cursor = db.cursor(dictionary=True)
+
+    student_cursor.execute("""
+        SELECT *
+        FROM students
+        WHERE user_id = %s
+    """, (session["user_id"],))
+
+    student = student_cursor.fetchone()
+    student_cursor.close()
+
     if request.method == "POST":
 
-        cgpa = request.form["cgpa"]
-        internship = request.form["internship"]
-        projects = request.form["projects"]
-        backlogs = request.form["backlogs"]
+        # Get form values
+        cgpa = request.form.get("cgpa")
+        internship = request.form.get("internship")
+        projects = request.form.get("projects")
+        backlogs = request.form.get("backlogs")
 
-        coding_skills = request.form["coding_skills"]
-        dsa_score = request.form["dsa_score"]
-        aptitude_score = request.form["aptitude_score"]
-        communication_skills = request.form["communication_skills"]
-        ml_knowledge = request.form["ml_knowledge"]
-        system_design = request.form["system_design"]
+        coding_skills = request.form.get("coding_skills")
+        dsa_score = request.form.get("dsa_score")
+        aptitude_score = request.form.get("aptitude_score")
+        communication_skills = request.form.get("communication_skills")
+        ml_knowledge = request.form.get("ml_knowledge")
+        system_design = request.form.get("system_design")
 
-        # Validate and convert input values
+        # Convert input values into numbers
         try:
             cgpa = float(cgpa)
             internship = int(internship)
@@ -259,49 +274,67 @@ def academic_details():
             system_design = float(system_design)
 
         except (ValueError, TypeError):
-            return "Please enter valid numeric values!", 400
+            return render_template(
+                "academic_details.html",
+                student=student,
+                error="Please enter valid numeric values!"
+            ), 400
 
         # Validate CGPA
         if not 0 <= cgpa <= 10:
-            return "CGPA must be between 0 and 10!", 400
+            return render_template(
+                "academic_details.html",
+                student=student,
+                error="CGPA must be between 0 and 10!"
+            ), 400
 
         # Validate internships, projects and backlogs
         if internship < 0 or projects < 0 or backlogs < 0:
-            return "Internships, projects and backlogs cannot be negative!", 400
+            return render_template(
+                "academic_details.html",
+                student=student,
+                error="Internships, projects and backlogs cannot be negative!"
+            ), 400
+
 
         # Validate skill scores
         if not (
-            0 <= coding_skills <= 10
-            and 0 <= dsa_score <= 10
-            and 0 <= aptitude_score <= 100
-            and 0 <= communication_skills <= 10
+            1 <= coding_skills <= 10
+            and 1 <= dsa_score <= 10
+            and 20 <= aptitude_score <= 100
+            and 1 <= communication_skills <= 10
             and 0 <= ml_knowledge <= 10
             and 0 <= system_design <= 10
         ):
-            return "Please enter valid skill scores!", 400
+            return render_template(
+                "academic_details.html",
+                student=student,
+                error="Please enter valid skill scores!"
+            ), 400
 
 
+        # Insert or update student details
         cursor = db.cursor()
 
         query = """
-        INSERT INTO students (
-            user_id, name, cgpa, internship, projects, backlogs,
-            coding_skills, dsa_score, aptitude_score,
-            communication_skills, ml_knowledge, system_design
-        )
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            INSERT INTO students (
+                user_id, name, cgpa, internship, projects, backlogs,
+                coding_skills, dsa_score, aptitude_score,
+                communication_skills, ml_knowledge, system_design
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
 
-        ON DUPLICATE KEY UPDATE
-            cgpa = VALUES(cgpa),
-            internship = VALUES(internship),
-            projects = VALUES(projects),
-            backlogs = VALUES(backlogs),
-            coding_skills = VALUES(coding_skills),
-            dsa_score = VALUES(dsa_score),
-            aptitude_score = VALUES(aptitude_score),
-            communication_skills = VALUES(communication_skills),
-            ml_knowledge = VALUES(ml_knowledge),
-            system_design = VALUES(system_design)
+            ON DUPLICATE KEY UPDATE
+                cgpa = VALUES(cgpa),
+                internship = VALUES(internship),
+                projects = VALUES(projects),
+                backlogs = VALUES(backlogs),
+                coding_skills = VALUES(coding_skills),
+                dsa_score = VALUES(dsa_score),
+                aptitude_score = VALUES(aptitude_score),
+                communication_skills = VALUES(communication_skills),
+                ml_knowledge = VALUES(ml_knowledge),
+                system_design = VALUES(system_design)
         """
 
         cursor.execute(query, (
@@ -319,24 +352,24 @@ def academic_details():
             system_design
         ))
 
-
         db.commit()
         cursor.close()
 
-        # Generate prediction using updated academic details
+        # Prepare input data for the ML model
         input_data = pd.DataFrame([{
-            "cgpa": float(cgpa),
-            "internships": int(internship),
-            "projects_count": int(projects),
-            "backlogs": int(backlogs),
-            "coding_skills": float(coding_skills),
-            "dsa_score": float(dsa_score),
-            "aptitude_score": float(aptitude_score),
-            "communication_skills": float(communication_skills),
-            "ml_knowledge": float(ml_knowledge),
-            "system_design": float(system_design)
+            "cgpa": cgpa,
+            "internships": internship,
+            "projects_count": projects,
+            "backlogs": backlogs,
+            "coding_skills": coding_skills,
+            "dsa_score": dsa_score,
+            "aptitude_score": aptitude_score,
+            "communication_skills": communication_skills,
+            "ml_knowledge": ml_knowledge,
+            "system_design": system_design
         }])
 
+        # Generate placement prediction
         result = model.predict(input_data)[0]
 
         if result == 1:
@@ -352,28 +385,22 @@ def academic_details():
             VALUES (%s, %s, %s)
         """, (
             session["user_id"],
-            float(cgpa),
+            cgpa,
             prediction
         ))
 
         db.commit()
         history_cursor.close()
 
+        # Redirect after successful submission
         return redirect(url_for("dashboard"))
-        cursor = db.cursor(dictionary=True)
 
-    student_cursor = db.cursor(dictionary=True)
+    # Display the form when the page is opened
+    return render_template(
+        "academic_details.html",
+        student=student
+    )
 
-    student_cursor.execute("""
-        SELECT *
-        FROM students
-        WHERE user_id = %s
-    """, (session["user_id"],))
-
-    student = student_cursor.fetchone()
-    student_cursor.close()
-
-    return render_template("academic_details.html", student=student)
 
 
 # Register Page

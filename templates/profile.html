@@ -4,118 +4,458 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Profile | PlacementPro</title>
+    <title>My Profile | PlacementPro</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        .profile-layout {
+        :root {
+            --ink: #171914;
+            --muted: #77796e;
+            --cream: #f1f1e7;
+            --surface: #ffffff;
+            --lime: #e8ef78;
+            --navy: #111c35;
+            --border: #e8e9df;
+            --red-bg: #fff0ed;
+            --red-text: #b83b2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .app-layout {
             display: flex;
             min-height: 100vh;
-            background: #f1f5f9;
         }
 
-        .profile-sidebar {
-            width: 250px;
-            min-width: 250px;
-            background: #0f172a;
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            background: var(--navy);
             color: white;
             padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
         }
 
-        .profile-brand {
+        .brand {
+            font-family: 'Manrope', sans-serif;
             font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            padding: 0 12px;
+            margin-bottom: 55px;
+        }
+
+        .brand span {
+            color: var(--lime);
+        }
+
+        .nav-label {
+            color: #8992a5;
+            font-size: 10px;
             font-weight: 700;
-            margin-bottom: 40px;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 15px;
         }
 
-        .profile-nav a {
-            display: block;
-            color: #cbd5e1;
-            text-decoration: none;
-            padding: 13px 15px;
-            margin-bottom: 10px;
-            border-radius: 8px;
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        .profile-nav a:hover,
-        .profile-nav a.active {
-            background: #1e293b;
+        .nav-link {
+            padding: 13px 14px;
+            border-radius: 12px;
+            color: #bdc5d3;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: .2s;
+        }
+
+        .nav-link:hover {
+            background: #26344f;
             color: white;
         }
 
-        .profile-main {
-            flex: 1;
-            padding: 35px;
+        .nav-link.active {
+            background: var(--lime);
+            color: var(--ink);
         }
 
-        .profile-card {
-            max-width: 700px;
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 18px 12px;
+            border-top: 1px solid #344057;
+        }
+
+        .sidebar-bottom p {
+            font-size: 11px;
+            color: #aab3c2;
+            line-height: 1.7;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 34px 42px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .page-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(25px, 3vw, 34px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .user-chip {
             background: white;
-            padding: 35px;
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 9px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .user-avatar-small {
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            background: var(--lime);
+            display: grid;
+            place-items: center;
+        }
+
+        /* PROFILE CARD */
+
+        .profile-card {
+            max-width: 850px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .profile-cover {
+            background: var(--lime);
+            border-radius: 15px;
+            min-height: 145px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .profile-cover h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .profile-cover p {
+            color: #454a27;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .cover-symbol {
+            font-size: 55px;
+            opacity: .7;
+        }
+
+        .profile-identity {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: -5px 20px 28px;
+            position: relative;
         }
 
         .profile-avatar {
-            width: 85px;
-            height: 85px;
+            width: 90px;
+            height: 90px;
+            flex-shrink: 0;
             border-radius: 50%;
-            background: #dbeafe;
-            color: #2563eb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 35px;
+            border: 5px solid white;
+            background: var(--navy);
+            color: var(--lime);
+            display: grid;
+            place-items: center;
+            font-family: 'Manrope', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .profile-identity h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .profile-identity p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .account-label {
+            display: inline-block;
+            background: #f0f1e6;
+            color: #555a3a;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 10px;
             font-weight: 700;
-            margin-bottom: 20px;
+            margin-top: 9px;
+        }
+
+        /* ACCOUNT INFORMATION */
+
+        .section-heading {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 17px;
+        }
+
+        .profile-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
         }
 
         .profile-info {
-            padding: 18px 0;
-            border-bottom: 1px solid #e2e8f0;
+            background: #f6f6f0;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            min-width: 0;
         }
 
-        .profile-info span {
+        .info-label {
             display: block;
-            color: #64748b;
-            font-size: 13px;
-            margin-bottom: 7px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 9px;
         }
 
         .profile-info strong {
-            color: #0f172a;
-            font-size: 16px;
+            display: block;
+            font-size: 14px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .info-icon {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        /* SECURITY NOTE */
+
+        .security-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f6f6f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 22px;
+        }
+
+        .security-icon {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            border-radius: 9px;
+            background: var(--lime);
+            display: grid;
+            place-items: center;
+        }
+
+        .security-note strong {
+            font-size: 12px;
+        }
+
+        .security-note p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 4px;
+        }
+
+        /* LOGOUT */
+
+        .profile-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 25px;
+            flex-wrap: wrap;
         }
 
         .logout-button {
             display: inline-block;
-            margin-top: 25px;
-            padding: 12px 22px;
-            background: #dc2626;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
+            background: var(--red-bg);
+            color: var(--red-text);
+            padding: 12px 19px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
         }
 
         .logout-button:hover {
-            background: #b91c1c;
+            background: #fbded8;
+            transform: translateY(-2px);
         }
 
-        @media (max-width: 700px) {
-            .profile-layout {
+        .dashboard-button {
+            display: inline-block;
+            background: var(--navy);
+            color: white;
+            padding: 12px 19px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .dashboard-button:hover {
+            background: #293b61;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            max-width: 850px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 25px 0 5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .sidebar {
+                width: 205px;
+            }
+
+            .main-content {
+                padding: 28px 24px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .app-layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+                padding: 0 5px;
+            }
+
+            .nav-label,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .nav-link {
+                padding: 10px;
+                font-size: 11px;
+            }
+
+            .main-content {
+                padding: 22px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
                 flex-direction: column;
             }
 
-            .profile-sidebar {
-                width: auto;
-                min-width: 0;
+            .profile-card {
+                padding: 18px;
             }
 
-            .profile-main {
-                padding: 20px;
+            .profile-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-identity {
+                margin-left: 5px;
+                margin-right: 5px;
+            }
+
+            .cover-symbol {
+                display: none;
             }
         }
     </style>
@@ -123,50 +463,144 @@
 
 <body>
 
-<div class="profile-layout">
+<div class="app-layout">
 
-    <aside class="profile-sidebar">
-        <div class="profile-brand">PlacementPro</div>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-        <nav class="profile-nav">
-            <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
-            <a href="{{ url_for('academic_details') }}">📚 Academic Details</a>
-            <a href="{{ url_for('profile') }}" class="active">👤 My Profile</a>
-            <a href="{{ url_for('home') }}">🌐 Home</a>
+        <div class="brand">Placement<span>Pro.</span></div>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <nav class="nav-menu">
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('academic_details') }}" class="nav-link">
+                <span>▤</span> Academic Details
+            </a>
+
+            <a href="{{ url_for('profile') }}" class="nav-link active">
+                <span>◉</span> My Profile
+            </a>
+
+            <a href="{{ url_for('home') }}" class="nav-link">
+                <span>⌂</span> Home
+            </a>
+
         </nav>
+
+        <div class="sidebar-bottom">
+            <p>PlacementPro</p>
+            <p>Your journey towards career success.</p>
+        </div>
+
     </aside>
 
-    <main class="profile-main">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
 
-        <h1>My Profile</h1>
-        <p style="color:#64748b; margin-bottom:25px;">
-            View your PlacementPro account information.
-        </p>
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">STUDENT WORKSPACE</p>
+                <h1 class="page-title">My Profile</h1>
+                <p class="page-subtitle">
+                    View your PlacementPro account information.
+                </p>
+            </div>
+
+            <div class="user-chip">
+                <div class="user-avatar-small">👤</div>
+                {{ name }}
+            </div>
+
+        </header>
 
         <section class="profile-card">
 
-            <div class="profile-avatar">
-                {{ name[0] | upper }}
+            <!-- PROFILE BANNER -->
+            <div class="profile-cover">
+
+                <div>
+                    <p class="eyebrow">YOUR ACCOUNT</p>
+                    <h2>Welcome to PlacementPro</h2>
+                    <p>Your personal student workspace.</p>
+                </div>
+
+                <div class="cover-symbol">✳</div>
+
             </div>
 
-            <h2>{{ name }}</h2>
-            <p style="color:#64748b;">Student Account</p>
+            <!-- PROFILE IDENTITY -->
+            <div class="profile-identity">
 
-            <div class="profile-info">
-                <span>Full Name</span>
-                <strong>{{ name }}</strong>
+                <div class="profile-avatar">
+                    {{ name[0] | upper if name else 'S' }}
+                </div>
+
+                <div>
+                    <h2>{{ name }}</h2>
+                    <p>PlacementPro Member</p>
+                    <span class="account-label">Student Account</span>
+                </div>
+
             </div>
 
-            <div class="profile-info">
-                <span>Email Address</span>
-                <strong>{{ email }}</strong>
+            <!-- ACCOUNT INFORMATION -->
+            <h3 class="section-heading">Account Information</h3>
+
+            <div class="profile-info-grid">
+
+                <div class="profile-info">
+                    <div class="info-icon">👤</div>
+                    <span class="info-label">Full Name</span>
+                    <strong>{{ name }}</strong>
+                </div>
+
+                <div class="profile-info">
+                    <div class="info-icon">✉</div>
+                    <span class="info-label">Email Address</span>
+                    <strong>{{ email }}</strong>
+                </div>
+
             </div>
 
-            <a href="{{ url_for('logout') }}" class="logout-button">
-                Logout →
-            </a>
+            <!-- SECURITY NOTE -->
+            <div class="security-note">
+
+                <div class="security-icon">✓</div>
+
+                <div>
+                    <strong>Account Information</strong>
+                    <p>
+                        Your profile displays the account information
+                        associated with your PlacementPro login.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="profile-actions">
+
+                <a href="{{ url_for('dashboard') }}" class="dashboard-button">
+                    Back to Dashboard →
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="logout-button">
+                    Logout →
+                </a>
+
+            </div>
 
         </section>
+
+        <footer class="footer">
+            © 2026 PlacementPro. Built for your career journey. Made by @Abhishek.
+        </footer>
 
     </main>
 

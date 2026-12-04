@@ -1,62 +1,640 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Placement Prediction System</title>
+    <title>PlacementPro | Smarter Placement Preparation</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #171914;
+            --muted: #77796e;
+            --cream: #f1f1e7;
+            --white: #ffffff;
+            --lime: #e8ef78;
+            --navy: #111c35;
+            --border: #e8e9df;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: var(--cream);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #82951c;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+            color: #55584d;
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: #82951c;
+        }
+
+        .nav-links .login-btn {
+            background: var(--navy);
+            color: white;
+            padding: 12px 23px;
+            border-radius: 10px;
+        }
+
+        .nav-links .login-btn:hover {
+            background: #293b61;
+            color: white;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 75px 7% 85px;
+        }
+
+        .hero-container {
+            background: var(--lime);
+            border-radius: 28px;
+            padding: 75px 7%;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: rgba(255,255,255,.55);
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(38px, 5.5vw, 66px);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -3px;
+            max-width: 650px;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: #66751a;
+        }
+
+        .description {
+            color: #454a27;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 510px;
+            margin-top: 22px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            display: inline-block;
+            padding: 15px 23px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .primary-btn {
+            background: var(--navy);
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #293b61;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            background: rgba(255,255,255,.65);
+            color: var(--ink);
+        }
+
+        .secondary-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .visual-card {
+            width: 100%;
+            max-width: 340px;
+            background: white;
+            padding: 25px;
+            border-radius: 22px;
+            box-shadow: 0 20px 45px rgba(17,28,53,.12);
+            transform: rotate(3deg);
+        }
+
+        .visual-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .visual-header strong {
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+        }
+
+        .visual-status {
+            background: #e5f3dc;
+            color: #315b2c;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .visual-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .visual-score {
+            font-family: 'Manrope', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            margin-top: 7px;
+        }
+
+        .visual-score small {
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .visual-progress {
+            height: 9px;
+            background: #f0f1e9;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .visual-progress span {
+            display: block;
+            height: 100%;
+            width: 85%;
+            background: #b4c83b;
+            border-radius: 20px;
+        }
+
+        .visual-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 23px 0;
+        }
+
+        .visual-result {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #e5f3dc;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .result-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: white;
+            display: grid;
+            place-items: center;
+            color: #315b2c;
+            font-size: 18px;
+        }
+
+        .visual-result strong {
+            display: block;
+            font-size: 12px;
+            color: #315b2c;
+        }
+
+        .visual-result small {
+            font-size: 10px;
+            color: #55734b;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            padding: 45px 7% 90px;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading > p,
+        .section-label {
+            color: #82951c;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2,
+        .about-content h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(27px, 3.5vw, 39px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+            line-height: 1.7;
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 27px 23px;
+            border-radius: 19px;
+            transition: .25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(17,28,53,.07);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: var(--lime);
+            border-radius: 13px;
+            font-size: 22px;
+            margin-bottom: 22px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* ABOUT */
+
+        .about-section {
+            padding: 20px 7% 90px;
+        }
+
+        .about-container {
+            background: var(--navy);
+            color: white;
+            padding: 65px 7%;
+            border-radius: 25px;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .about-content .section-label {
+            color: var(--lime);
+        }
+
+        .about-content h2 {
+            max-width: 560px;
+        }
+
+        .about-content > p:not(.section-label) {
+            color: #bdc5d3;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-top: 18px;
+            max-width: 600px;
+        }
+
+        .about-highlight {
+            background: #26344f;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid #394760;
+        }
+
+        .about-highlight .highlight-symbol {
+            color: var(--lime);
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .about-highlight h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .about-highlight p {
+            color: #bdc5d3;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding: 0 7% 90px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(27px, 4vw, 40px);
+            letter-spacing: -1.5px;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 13px 0 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--navy);
+            color: #bdc5d3;
+            padding: 28px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            font-size: 11px;
+        }
+
+        footer strong {
+            color: white;
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .features-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr  .8fr;
+                padding: 55px 5%;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .nav-links .login-btn {
+                padding: 9px 14px;
+            }
+
+            .hero {
+                padding: 35px 5% 55px;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                padding: 40px 25px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .hero-visual {
+                margin-top: 15px;
+            }
+
+            .features-section,
+            .about-section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .features-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                padding: 40px 25px;
+            }
+
+            .cta-section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- NAVIGATION -->
     <nav class="navbar">
 
-        <div class="logo">
-            Placement<span>Predict</span>
-        </div>
+        <a href="{{ url_for('home') }}" class="logo">
+            Placement<span>Pro.</span>
+        </a>
 
         <div class="nav-links">
             <a href="#home">Home</a>
             <a href="#features">Features</a>
             <a href="#about">About</a>
-            <a href="/login" class="login-btn">Login</a>
+            <a href="{{ url_for('login') }}" class="login-btn">Login →</a>
         </div>
 
     </nav>
 
-
-    <!-- Hero Section -->
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
 
-        <div class="hero-content">
+        <div class="hero-container">
 
-            <p class="tagline">
-                AI & Machine Learning Based
-            </p>
+            <div class="hero-content">
 
-            <h1>
-                Predict Your
-                <span>Placement Future</span>
-            </h1>
+                <p class="tagline">AI & Machine Learning Based</p>
 
-            <p class="description">
-                Analyze your academic performance, skills, projects
-                and experience to understand your placement readiness.
-            </p>
+                <h1>
+                    Build Your Skills.
+                    <span>Shape Your Future.</span>
+                </h1>
 
-            <div class="hero-buttons">
+                <p class="description">
+                    Understand your placement readiness through your academic
+                    performance, technical skills and experience. Get useful
+                    insights to prepare for your next opportunity.
+                </p>
 
-                <a href="/register" class="primary-btn">
-                    Get Started
-                </a>
+                <div class="hero-buttons">
 
-                <a href="#features" class="secondary-btn">
-                    Explore Features
-                </a>
+                    <a href="{{ url_for('register') }}" class="primary-btn">
+                        Get Started →
+                    </a>
+
+                    <a href="#features" class="secondary-btn">
+                        Explore Features
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- DECORATIVE PREVIEW -->
+            <div class="hero-visual">
+
+                <div class="visual-card">
+
+                    <div class="visual-header">
+                        <strong>Placement Overview</strong>
+                        <span class="visual-status">Demo Preview</span>
+                    </div>
+
+                    <span class="visual-label">Academic Performance</span>
+
+                    <div class="visual-score">
+                        8.5<small> / 10 CGPA</small>
+                    </div>
+
+                    <div class="visual-progress">
+                        <span></span>
+                    </div>
+
+                    <div class="visual-divider"></div>
+
+                    <div class="visual-result">
+                        <div class="result-icon">✓</div>
+
+                        <div>
+                            <strong>Placement Insights</strong>
+                            <small>Understand your readiness</small>
+                        </div>
+                    </div>
+
+                </div>
 
             </div>
 
@@ -64,94 +642,72 @@
 
     </section>
 
-
-    <!-- Features Section -->
+    <!-- FEATURES SECTION -->
     <section class="features-section" id="features">
 
         <div class="section-heading">
 
             <p>WHAT WE PROVIDE</p>
 
-            <h2>
-                Smart Placement Assistance
-            </h2>
+            <h2>Everything You Need to Prepare Better</h2>
+
+            <p class="section-description">
+                Get a clearer understanding of your strengths and areas
+                that need improvement.
+            </p>
 
         </div>
-
 
         <div class="features-container">
 
-            <!-- Feature 1 -->
             <div class="feature-card">
 
-                <div class="feature-icon">
-                    📊
-                </div>
+                <div class="feature-icon">📊</div>
 
-                <h3>
-                    Placement Prediction
-                </h3>
+                <h3>Placement Prediction</h3>
 
                 <p>
-                    Predict your placement probability using
-                    Machine Learning based on your profile.
+                    Get an estimated placement prediction using a
+                    machine learning model based on your profile.
                 </p>
 
             </div>
 
-
-            <!-- Feature 2 -->
             <div class="feature-card">
 
-                <div class="feature-icon">
-                    🏢
-                </div>
+                <div class="feature-icon">🎯</div>
 
-                <h3>
-                    Company Eligibility
-                </h3>
+                <h3>Skill Analysis</h3>
 
                 <p>
-                    Check which companies you are eligible for
-                    based on their recruitment criteria.
+                    Review your coding, DSA, aptitude, communication
+                    and other professional skill scores.
                 </p>
 
             </div>
 
-
-            <!-- Feature 3 -->
             <div class="feature-card">
 
-                <div class="feature-icon">
-                    🎯
-                </div>
+                <div class="feature-icon">💡</div>
 
-                <h3>
-                    Skill Gap Analysis
-                </h3>
+                <h3>Improvement Suggestions</h3>
 
                 <p>
-                    Identify missing skills and understand
-                    where you need to improve.
+                    Receive guidance based on your academic performance
+                    and current skill levels.
                 </p>
 
             </div>
 
-
-            <!-- Feature 4 -->
             <div class="feature-card">
 
-                <div class="feature-icon">
-                    💼
-                </div>
+                <div class="feature-icon">📈</div>
 
-                <h3>
-                    Company Recommendation
-                </h3>
+                <h3>Prediction History</h3>
 
                 <p>
-                    Get suitable company recommendations based
-                    on your profile and skills.
+                    Keep track of your previous predictions and
+                    monitor your progress over time.
                 </p>
 
             </div>
@@ -160,47 +716,74 @@
 
     </section>
 
-
-    <!-- About Section -->
+    <!-- ABOUT SECTION -->
     <section class="about-section" id="about">
 
-        <div class="about-content">
+        <div class="about-container">
 
-            <p class="section-label">
-                ABOUT THE SYSTEM
-            </p>
+            <div class="about-content">
 
-            <h2>
-                Make Better Placement Decisions
-            </h2>
+                <p class="section-label">ABOUT PLACEMENTPRO</p>
 
-            <p>
-                The Placement Prediction System helps students
-                understand their placement readiness by analyzing
-                academic performance, technical skills,
-                certifications, projects and internships.
-            </p>
+                <h2>Make Smarter Decisions About Your Career.</h2>
 
-            <p>
-                The system uses Machine Learning to generate
-                placement predictions and provides useful
-                recommendations for improving placement readiness.
-            </p>
+                <p>
+                    PlacementPro helps students understand their
+                    placement readiness by analyzing academic
+                    performance, technical skills, projects and
+                    internship experience.
+                </p>
+
+                <p>
+                    Using machine learning, the system generates
+                    an estimated placement prediction and provides
+                    suggestions to help students identify areas
+                    where they can improve.
+                </p>
+
+            </div>
+
+            <div class="about-highlight">
+
+                <div class="highlight-symbol">✳</div>
+
+                <h3>Your Progress. Your Potential.</h3>
+
+                <p>
+                    Build awareness of your strengths, work on
+                    your weaker areas and take a more structured
+                    approach to placement preparation.
+                </p>
+
+            </div>
 
         </div>
 
     </section>
 
+    <!-- CALL TO ACTION -->
+    <section class="cta-section">
 
-    <!-- Footer -->
-    <footer>
+        <h2>Ready to Understand Your Placement Readiness?</h2>
 
         <p>
-            © 2026 Placement Prediction System
+            Create your account and start exploring your placement insights.
         </p>
+
+        <a href="{{ url_for('register') }}" class="primary-btn">
+            Create Your Account →
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <strong>PlacementPro.</strong>
+
+        <p>© 2026 PlacementPro. Built for your career journey. Made by @Abhishek.</p>
 
     </footer>
 
 </body>
-
 </html>

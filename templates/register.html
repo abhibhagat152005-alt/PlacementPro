@@ -1,32 +1,356 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Register - PlacementPredict</title>
+    <title>Create Account | PlacementPro</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #171914;
+            --muted: #77796e;
+            --cream: #f1f1e7;
+            --white: #ffffff;
+            --lime: #e8ef78;
+            --navy: #111c35;
+            --border: #e8e9df;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .auth-layout {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* LEFT PANEL */
+
+        .auth-left {
+            background: var(--navy);
+            color: white;
+            padding: 45px 9%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: var(--lime);
+        }
+
+        .left-content {
+            max-width: 490px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .left-tag {
+            color: var(--lime);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .left-content h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(36px, 4vw, 54px);
+            line-height: 1.13;
+            letter-spacing: -2px;
+            font-weight: 800;
+        }
+
+        .left-content h1 span {
+            color: var(--lime);
+        }
+
+        .left-content p {
+            color: #bdc5d3;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-top: 22px;
+            max-width: 410px;
+        }
+
+        .left-symbol {
+            position: absolute;
+            right: -20px;
+            bottom: 80px;
+            font-size: 220px;
+            color: rgba(232,239,120,.08);
+            line-height: 1;
+        }
+
+        .left-footer {
+            color: #8992a5;
+            font-size: 11px;
+        }
+
+        /* RIGHT PANEL */
+
+        .auth-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 25px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 23px;
+            padding: 38px;
+        }
+
+        .auth-header {
+            margin-bottom: 27px;
+        }
+
+        .auth-label {
+            color: #82951c;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .auth-header h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .auth-header p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #45483d;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px;
+            background: #f8f8f3;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--ink);
+            outline: none;
+            transition: .2s;
+        }
+
+        .form-group input:focus {
+            border-color: #a9b83a;
+            box-shadow: 0 0 0 3px rgba(216,230,78,.2);
+            background: white;
+        }
+
+        .form-group input::placeholder {
+            color: #a0a295;
+        }
+
+        .auth-btn {
+            width: 100%;
+            border: none;
+            background: var(--navy);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 7px;
+            transition: .2s;
+        }
+
+        .auth-btn:hover {
+            background: #293b61;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .auth-footer p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .auth-footer p a {
+            color: #71831a;
+            font-weight: 800;
+        }
+
+        .auth-footer p a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: inline-block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 19px;
+        }
+
+        .back-home:hover {
+            color: var(--ink);
+        }
+
+        @media (max-width: 800px) {
+            .auth-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-left {
+                padding: 25px 7%;
+                min-height: 260px;
+            }
+
+            .left-content {
+                margin-top: 40px;
+            }
+
+            .left-content h1 {
+                font-size: 34px;
+            }
+
+            .left-content p {
+                font-size: 12px;
+                margin-top: 12px;
+            }
+
+            .left-footer,
+            .left-symbol {
+                display: none;
+            }
+
+            .auth-right {
+                padding: 30px 18px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .auth-card {
+                padding: 27px 21px;
+            }
+
+            .auth-header h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="auth-container">
+<div class="auth-layout">
+
+    <!-- LEFT PANEL -->
+    <section class="auth-left">
+
+        <a href="{{ url_for('home') }}" class="brand">
+            Placement<span>Pro.</span>
+        </a>
+
+        <div class="left-content">
+
+            <p class="left-tag">YOUR CAREER JOURNEY STARTS HERE</p>
+
+            <h1>
+                Build Your Skills.
+                <span>Shape Your Future.</span>
+            </h1>
+
+            <p>
+                Create your student account and explore your placement
+                readiness, skill analysis and personalized improvement
+                suggestions.
+            </p>
+
+        </div>
+
+        <div class="left-symbol">✳</div>
+
+        <p class="left-footer">
+            © 2026 PlacementPro. Built for your career journey. Made by @Abhishek.
+        </p>
+
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <main class="auth-right">
 
         <div class="auth-card">
 
             <div class="auth-header">
 
-                <h1>Create Account</h1>
+                <p class="auth-label">GET STARTED</p>
 
-                <p>Start your placement journey with us</p>
+                <h2>Create Account</h2>
+
+                <p>
+                    Enter your details below to create your PlacementPro account.
+                </p>
 
             </div>
 
-
-            <form action="/register" method="POST">
+            <form action="{{ url_for('register') }}" method="POST">
 
                 <div class="form-group">
 
@@ -37,26 +361,26 @@
                         id="name"
                         name="name"
                         placeholder="Enter your full name"
+                        autocomplete="name"
                         required
                     >
 
                 </div>
 
-
                 <div class="form-group">
 
-                    <label for="email">Email</label>
+                    <label for="email">Email Address</label>
 
                     <input
                         type="email"
                         id="email"
                         name="email"
                         placeholder="Enter your email"
+                        autocomplete="email"
                         required
                     >
 
                 </div>
-
 
                 <div class="form-group">
 
@@ -67,11 +391,11 @@
                         id="password"
                         name="password"
                         placeholder="Create a password"
+                        autocomplete="new-password"
                         required
                     >
 
                 </div>
-
 
                 <div class="form-group">
 
@@ -82,27 +406,26 @@
                         id="confirm_password"
                         name="confirm_password"
                         placeholder="Confirm your password"
+                        autocomplete="new-password"
                         required
                     >
 
                 </div>
 
-
                 <button type="submit" class="auth-btn">
-                    Create Account
+                    Create My Account →
                 </button>
 
             </form>
-
 
             <div class="auth-footer">
 
                 <p>
                     Already have an account?
-                    <a href="/login">Login</a>
+                    <a href="{{ url_for('login') }}">Login</a>
                 </p>
 
-                <a href="/" class="back-home">
+                <a href="{{ url_for('home') }}" class="back-home">
                     ← Back to Home
                 </a>
 
@@ -110,8 +433,9 @@
 
         </div>
 
-    </div>
+    </main>
+
+</div>
 
 </body>
-
 </html>
